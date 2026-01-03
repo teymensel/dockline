@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dockline Control Panel - Professional Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/dashboard.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-server me-2"></i>
+                Dockline Control Panel
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">
+                            <i class="fas fa-cogs"></i> Services
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analytics">
+                            <i class="fas fa-chart-line"></i> Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#security">
+                            <i class="fas fa-shield-alt"></i> Security
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#logs">
+                            <i class="fas fa-list-alt"></i> Logs
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><a class="dropdown-item" href="#profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-5 pt-3">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="row">
+                <!-- System Status Cards -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card bg-primary text-white shadow">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-uppercase mb-1">CPU Usage</div>
+                                    <div class="h5 mb-0 font-weight-bold" id="cpu-usage">0%</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-microchip fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card bg-success text-white shadow">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-uppercase mb-1">Memory Usage</div>
+                                    <div class="h5 mb-0 font-weight-bold" id="memory-usage">0%</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-memory fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card bg-info text-white shadow">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-uppercase mb-1">Active Users</div>
+                                    <div class="h5 mb-0 font-weight-bold" id="active-users">0</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-users fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card bg-warning text-white shadow">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-uppercase mb-1">Blocked IPs</div>
+                                    <div class="h5 mb-0 font-weight-bold" id="blocked-ips">0</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-ban fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row">
+                <div class="col-xl-8 col-lg-7">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Server Performance Overview</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-area">
+                                <canvas id="performance-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-lg-5">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Service Status</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="service-status">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="service-indicator bg-success"></div>
+                                    <span class="ms-2">Apache Web Server</span>
+                                    <span class="badge bg-success ms-auto" id="apache-status">Running</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="service-indicator bg-success"></div>
+                                    <span class="ms-2">MySQL Database</span>
+                                    <span class="badge bg-success ms-auto" id="mysql-status">Running</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="service-indicator bg-warning"></div>
+                                    <span class="ms-2">PostgreSQL</span>
+                                    <span class="badge bg-warning ms-auto" id="postgresql-status">Stopped</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="service-indicator bg-success"></div>
+                                    <span class="ms-2">FileZilla FTP</span>
+                                    <span class="badge bg-success ms-auto" id="filezilla-status">Running</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="service-indicator bg-danger"></div>
+                                    <span class="ms-2">Mercury Mail</span>
+                                    <span class="badge bg-danger ms-auto" id="mercury-status">Stopped</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="service-indicator bg-success"></div>
+                                    <span class="ms-2">Tomcat Server</span>
+                                    <span class="badge bg-success ms-auto" id="tomcat-status">Running</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Traffic -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Real-time Traffic</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="traffic-table">
+                                    <thead>
+                                        <tr>
+                                            <th>IP Address</th>
+                                            <th>Country</th>
+                                            <th>Page</th>
+                                            <th>Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="traffic-tbody">
+                                        <!-- Real-time data will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Geographic Distribution</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="geographic-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Tab -->
+        <div id="services" class="tab-content">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Service Management</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card border-left-success">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                                <div class="col mr-2">
+                                                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Apache</div>
+                                                    <div class="h5 mb-0 font-weight-bold text-gray-800">Web Server</div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button class="btn btn-success btn-sm me-1" onclick="startService('apache')">Start</button>
+                                                    <button class="btn btn-danger btn-sm me-1" onclick="stopService('apache')">Stop</button>
+                                                    <button class="btn btn-info btn-sm" onclick="adminService('apache')">Admin</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="card border-left-primary">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                                <div class="col mr-2">
+                                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">MySQL</div>
+                                                    <div class="h5 mb-0 font-weight-bold text-gray-800">Database</div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button class="btn btn-success btn-sm me-1" onclick="startService('mysql')">Start</button>
+                                                    <button class="btn btn-danger btn-sm me-1" onclick="stopService('mysql')">Stop</button>
+                                                    <button class="btn btn-info btn-sm" onclick="adminService('mysql')">Admin</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="card border-left-info">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                                <div class="col mr-2">
+                                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">PostgreSQL</div>
+                                                    <div class="h5 mb-0 font-weight-bold text-gray-800">Database</div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button class="btn btn-success btn-sm me-1" onclick="startService('postgresql')">Start</button>
+                                                    <button class="btn btn-danger btn-sm me-1" onclick="stopService('postgresql')">Stop</button>
+                                                    <button class="btn btn-info btn-sm" onclick="adminService('postgresql')">Admin</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="card border-left-warning">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                                <div class="col mr-2">
+                                                    <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">FileZilla</div>
+                                                    <div class="h5 mb-0 font-weight-bold text-gray-800">FTP Server</div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button class="btn btn-success btn-sm me-1" onclick="startService('filezilla')">Start</button>
+                                                    <button class="btn btn-danger btn-sm me-1" onclick="stopService('filezilla')">Stop</button>
+                                                    <button class="btn btn-info btn-sm" onclick="adminService('filezilla')">Admin</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="card border-left-secondary">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                                <div class="col mr-2">
+                                                    <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Mercury</div>
+                                                    <div class="h5 mb-0 font-weight-bold text-gray-800">Mail Server</div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button class="btn btn-success btn-sm me-1" onclick="startService('mercury')">Start</button>
+                                                    <button class="btn btn-danger btn-sm me-1" onclick="stopService('mercury')">Stop</button>
+                                                    <button class="btn btn-info btn-sm" onclick="adminService('mercury')">Admin</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="card border-left-dark">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                                <div class="col mr-2">
+                                                    <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">Tomcat</div>
+                                                    <div class="h5 mb-0 font-weight-bold text-gray-800">App Server</div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button class="btn btn-success btn-sm me-1" onclick="startService('tomcat')">Start</button>
+                                                    <button class="btn btn-danger btn-sm me-1" onclick="stopService('tomcat')">Stop</button>
+                                                    <button class="btn btn-info btn-sm" onclick="adminService('tomcat')">Admin</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Traffic Analytics</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="analytics-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Top Countries</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="top-countries">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="flag-icon flag-icon-tr"></i> Turkey</span>
+                                    <strong>45%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="flag-icon flag-icon-us"></i> USA</span>
+                                    <strong>23%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="flag-icon flag-icon-de"></i> Germany</span>
+                                    <strong>12%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="flag-icon flag-icon-gb"></i> UK</span>
+                                    <strong>8%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span><i class="flag-icon flag-icon-fr"></i> France</span>
+                                    <strong>6%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Tab -->
+        <div id="security" class="tab-content">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">IP Management</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="ip-input" class="form-label">Add IP to Blocklist</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="ip-input" placeholder="192.168.1.1">
+                                    <button class="btn btn-danger" onclick="blockIP()">Block IP</button>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>IP Address</th>
+                                            <th>Country</th>
+                                            <th>Blocked Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="blocked-ips-table">
+                                        <tr>
+                                            <td>192.168.1.100</td>
+                                            <td>Unknown</td>
+                                            <td>2023-12-01 10:30</td>
+                                            <td><button class="btn btn-sm btn-success" onclick="unblockIP('192.168.1.100')">Unblock</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Security Events</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="security-events" style="max-height: 400px; overflow-y: auto;">
+                                <div class="alert alert-warning alert-sm">
+                                    <strong>Suspicious Activity:</strong> Multiple failed login attempts from 203.45.67.89
+                                    <small class="text-muted d-block">5 minutes ago</small>
+                                </div>
+                                <div class="alert alert-danger alert-sm">
+                                    <strong>Blocked IP:</strong> IP 192.168.1.100 has been automatically blocked
+                                    <small class="text-muted d-block">10 minutes ago</small>
+                                </div>
+                                <div class="alert alert-info alert-sm">
+                                    <strong>High Traffic:</strong> Unusual traffic spike detected from Turkey
+                                    <small class="text-muted d-block">15 minutes ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="logs" class="tab-content">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">System Logs</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <select class="form-select" id="log-type">
+                            <option value="all">All Logs</option>
+                            <option value="apache">Apache Logs</option>
+                            <option value="mysql">MySQL Logs</option>
+                            <option value="security">Security Logs</option>
+                            <option value="error">Error Logs</option>
+                        </select>
+                    </div>
+                    
+                    <div class="log-viewer" style="height: 500px; background: #1e1e1e; color: #f8f9fa; padding: 15px; border-radius: 5px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 12px;">
+                        <div class="log-entry">[2023-12-01 10:45:23] INFO: Apache HTTP Server started successfully</div>
+                        <div class="log-entry">[2023-12-01 10:45:24] INFO: MySQL Database Server is running on port 3306</div>
+                        <div class="log-entry">[2023-12-01 10:45:25] INFO: PHP 8.1.0 loaded with extensions</div>
+                        <div class="log-entry">[2023-12-01 10:45:30] WARNING: High memory usage detected (85%)</div>
+                        <div class="log-entry">[2023-12-01 10:46:15] ERROR: Failed to connect to PostgreSQL database</div>
+                        <div class="log-entry">[2023-12-01 10:46:20] INFO: FileZilla FTP Server listening on port 21</div>
+                        <div class="log-entry">[2023-12-01 10:46:25] INFO: Tomcat Application Server started on port 8080</div>
+                        <div class="log-entry">[2023-12-01 10:47:00] SECURITY: Blocked IP 192.168.1.100 due to suspicious activity</div>
+                        <div class="log-entry">[2023-12-01 10:47:15] INFO: New user session started from Turkey (85.108.45.123)</div>
+                        <div class="log-entry">[2023-12-01 10:47:30] INFO: SSL certificate validation successful</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Dashboard JS -->
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

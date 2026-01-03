@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Kültür Derneği</title>
+    <style>
+        :root {
+            --primary: #E30A17; /* Türk bayrağı kırmızısı */
+            --secondary: #002D62; /* Koyu mavi */
+            --light: #ffffff;
+            --dark: #333333;
+            --accent: #FFD700; /* Altın sarısı */
+            --gray: #f6f6f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header ve Navigasyon */
+        header {
+            background-color: var(--light);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero Bölümü */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/api/placeholder/1200/600') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light);
+            margin-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: var(--light);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0070f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hakkımızda Bölümü */
+        .about {
+            padding: 80px 0;
+            background-color: var(--gray);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Etkinlikler Bölümü */
+        .events {
+            padding: 80px 0;
+        }
+        
+        .event-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .event-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+        
+        .event-details {
+            padding: 20px;
+        }
+        
+        .event-date {
+            background-color: var(--primary);
+            color: var(--light);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .event-details h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+        
+        .event-details p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* Galleri Bölümü */
+        .gallery {
+            padding: 80px 0;
+            background-color: var(--gray);
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+            height: 250px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            color: var(--light);
+            font-size: 2rem;
+        }
+        
+        /* Üyelik Bölümü */
+        .membership {
+            padding: 80px 0;
+        }
+        
+        .membership-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .membership-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .membership-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(227, 10, 23, 0.2);
+        }
+        
+        /* İletişim Bölümü */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--gray);
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .contact-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--light);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .footer-logo h2 {
+            font-size: 1.5rem;
+            color: var(--light);
+        }
+        
+        .footer-about p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-links h3,
+        .footer-newsletter h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after,
+        .footer-newsletter h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .footer-newsletter p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .newsletter-form {
+            display: flex;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #c0070f;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Tasarım */
+        @media screen and (max-width: 768px) {
+            .nav-container {
+                padding: 15px 20px;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--light);
+                transition: all 0.4s ease;
+                z-index: 999;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .hero {
+                height: 60vh;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content, .membership-container {
+                flex-direction: column;
+            }
+            
+            .about-text, .about-image, .membership-info, .membership-form {
+                width: 100%;
+                padding: 0;
+                margin-bottom: 30px;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .logo img {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="/api/placeholder/50/50" alt="Türk Kültür Derneği Logo">
+                <h1>Türk Kültür Derneği</h1>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#anasayfa">Ana Sayfa</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#etkinlikler">Etkinlikler</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#uyelik">Üyelik</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="anasayfa">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Türk Kültürü ve Değerleri Yaşatıyoruz</h2>
+                <p>Türk kültürünü, sanatını ve değerlerini gelecek nesillere aktarmak için çalışıyoruz. Bize katılın ve kültürel mirasımızı birlikte yaşatalım.</p>
+                <a href="#uyelik" class="btn">Üye Ol</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="hakkimizda">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hakkımızda</h2>
+                <p>Türk kültürünü tanıtmak ve yaşatmak için çalışıyoruz</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Türk Kültür Derneği, 1998 yılında kurulmuş, Türk kültürünü, sanatını ve geleneklerini yaşatmak, tanıtmak ve gelecek nesillere aktarmak amacıyla çalışan bir sivil toplum kuruluşudur.</p>
+                    <p>Derneğimiz, Türk halk oyunları, müzik, edebiyat, el sanatları, mutfak kültürü gibi birçok alanda eğitimler, etkinlikler ve projeler düzenleyerek kültürel mirasımızın devamlılığını sağlamak için çaba göstermektedir.</p>
+                    <p>Amacımız, toplumda kültürel farkındalığı artırmak, Türk kültürünün zenginliklerini hem kendi insanımıza hem de dünyaya tanıtmak ve kültürlerarası diyaloğa katkı sağlamaktır.</p>
+                    <a href="#" class="btn">Daha Fazla Bilgi</a>
+                </div>
+                <div class="about-image">
+                    <img src="/api/placeholder/600/400" alt="Türk Kültür Derneği Hakkında">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="events" id="etkinlikler">
+        <div class="container">
+            <div class="section-header">
+                <h2>Etkinliklerimiz</h2>
+                <p>Düzenlediğimiz kültürel etkinlikler ve programlar</p>
+            </div>
+            <div class="event-cards">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="/api/placeholder/400/300" alt="Halk Oyunları Gösterisi">
+                    </div>
+                    <div class="event-details">
+                        <span class="event-date">15 Nisan 2025</span>
+                        <h3>Halk Oyunları Gösterisi</h3>
+                        <p>Türkiye'nin çeşitli yörelerine ait halk oyunları gösterileri sergilenecektir.</p>
+                        <a href="#" class="btn">Detaylar</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="/api/placeholder/400/300" alt="Türk Mutfağı Atölyesi">
+                    </div>
+                    <div class="event-details">
+                        <span class="event-date">22 Nisan 2025</span>
+                        <h3>Türk Mutfağı Atölyesi</h3>
+                        <p>Geleneksel Türk yemeklerinin yapılışı ve hikayeleri hakkında interaktif bir atölye.</p>
+                        <a href="#" class="btn">Detaylar</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="/api/placeholder/400/300" alt="Türk Sanat Müziği Konseri">
+                    </div>
+                    <div class="event-details">
+                        <span class="event-date">5 Mayıs 2025</span>
+                        <h3>Türk Sanat Müziği Konseri</h3>
+                        <p>Klasik Türk Sanat Müziği eserlerini dernek koromuz seslendirecek.</p>
+                        <a href="#" class="btn">Detaylar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="galeri">
+        <div class="container">
+            <div class="section-header">
+                <h2>Galeri</h2>
+                <p>Etkinliklerimizden kareler ve anılar</p>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="/api/placeholder/400/400" alt="Galeri Resim 1">
+                    <div class="gallery-overlay">
+                        <i>🔍</i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/api/placeholder/400/400" alt="Galeri Resim 2">
+                    <div class="gallery-overlay">
+                        <i>🔍</i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/api/placeholder/400/400" alt="Galeri Resim 3">
+                    <div class="gallery-overlay">
+                        <i>🔍</i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/api/placeholder/400/400" alt="Galeri Resim 4">
+                    <div class="gallery-overlay">
+                        <i>🔍</i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/api/placeholder/400/400" alt="Galeri Resim 5">
+                    <div class="gallery-overlay">
+                        <i>🔍</i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/api/placeholder/400/400" alt="Galeri Resim 6">
+                    <div class="gallery-overlay">
+                        <i>🔍</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="membership" id="uyelik">
+        <div class="container">
+            <div class="section-header">
+                <h2>Üyelik</h2>
+                <p>Ailemize katılın, kültürel mirasımızı birlikte yaşatalım</p>
+            </div>
+            <div class="membership-container">
+                <div class="membership-info">
+                    <h3>Neden Üye Olmalısınız?</h3>
+                    <p>Türk Kültür Derneği'ne üye olarak:</p>
+                    <ul>
+                        <li>Kültürel etkinliklere ücretsiz veya indirimli katılım fırsatı</li>
+                        <li>Workshoplara ve eğitimlere öncelikli kayıt hakkı</li>
+                        <li>Dernek bünyesindeki kütüphaneden faydalanma imkanı</li>
+                        <li>Kültürel değerlerimizin yaşatılmasına katkı sağlama</li>
+                        <li>Benzer ilgi alanlarına sahip insanlarla tanışma ve sosyalleşme imkanı</li>
+                    </ul>
+                    <p>Üyelik aidatı yıllık 500 TL olup, öğrenciler için %50 indirim uygulanmaktadır.</p>
+                </div>
+                <div class="membership-form">
+                    <h3>Üyelik Başvuru Formu</h3>
+                    <form id="membershipForm">
+                        <div class="form-group">
+                            <label for="name">Ad Soyad</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Adres</label>
+                            <textarea id="address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberType">Üyelik Tipi</label>
+                            <select id="memberType" required>
+                                <option value="">Seçiniz</option>
+                                <option value="normal">Normal Üyelik</option>
+                                <option value="student">Öğrenci Üyeliği</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Başvur</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="iletisim">
+        <div class="container">
+            <div class="section-header">
+                <h2>İletişim</h2>
+                <p>Sorularınız ve geri bildirimleriniz için bize ulaşın</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Adres</h3>
+                    <p>Kültür Mahallesi, Sanat Caddesi No: 123</p>
+                    <p>Beşiktaş / İstanbul</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Telefon</h3>
+                    <p>+90 (212) 123 45 67</p>
+                    <p>+90 (532) 123 45 67</p>
+                </div>

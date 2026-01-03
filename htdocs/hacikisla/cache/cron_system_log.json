@@ -1,0 +1,13 @@
+{
+    "timestamp": "2025-12-18 00:33:57",
+    "actions": [
+        "Yapılandırma dosyası yüklendi.",
+        "Eski lisans önbelleği temizlendi.",
+        "Lisans kontrolü başlatılıyor...",
+        "BAŞARILI: Lisans kontrolü tamamlandı ve aktif."
+    ],
+    "server_ip": "172.21.224.1",
+    "domain": "localhost",
+    "status": "success",
+    "duration": 0.9496
+}

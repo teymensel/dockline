@@ -1,0 +1,8 @@
+Dockline - Gelişmiş Web Geliştirme Ortamı
+Copyright (c) 2024
+
+Bu yazılım açık kaynaklıdır ve özgürce kullanılabilir.
+XAMPP benzeri bir web geliştirme ortamıdır.
+
+Kullanım: Kendi sorumluluğunuzda kullanın.
+

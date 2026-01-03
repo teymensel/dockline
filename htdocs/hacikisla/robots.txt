@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /includes/
+Disallow: /cache/
+Disallow: /wtm/
+Disallow: /system/
+Sitemap: https://hacikisladernegi.org/sitemap.xml

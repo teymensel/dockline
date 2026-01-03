@@ -1,0 +1,403 @@
+<?php
+// Veritabanı bağlantısını dahil et
+require 'database.php';
+
+// Veritabanından verileri çek
+$site = $conn->query("SELECT * FROM site LIMIT 1")->fetch_assoc();
+$contact = $conn->query("SELECT * FROM contact LIMIT 1")->fetch_assoc();
+$social_media = $conn->query("SELECT * FROM social_media")->fetch_all(MYSQLI_ASSOC);
+$president = $conn->query("SELECT * FROM president LIMIT 1")->fetch_assoc();
+$announcement = $conn->query("SELECT * FROM announcement LIMIT 1")->fetch_assoc();
+$advertisement = $conn->query("SELECT * FROM advertisement LIMIT 1")->fetch_assoc();
+$whatsapp = $conn->query("SELECT * FROM whatsapp LIMIT 1")->fetch_assoc();
+$quick_links = $conn->query("SELECT * FROM quick_links")->fetch_all(MYSQLI_ASSOC);
+$navigation = $conn->query("SELECT * FROM navigation")->fetch_all(MYSQLI_ASSOC);
+$news = $conn->query("SELECT * FROM news ORDER BY date DESC LIMIT 3")->fetch_all(MYSQLI_ASSOC);
+$events = $conn->query("SELECT * FROM events ORDER BY date ASC LIMIT 3")->fetch_all(MYSQLI_ASSOC);
+$gallery = $conn->query("SELECT * FROM gallery")->fetch_all(MYSQLI_ASSOC);
+$stats = $conn->query("SELECT * FROM stats")->fetch_all(MYSQLI_ASSOC);
+?>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta charset="UTF-8">
+    <meta name="description" content="<?php echo $site['description']; ?>">
+    <meta name="keywords" content="<?php echo $site['keywords']; ?>">
+    <meta name="author" content="<?php echo $site['author']; ?>">
+    <meta property="og:title" content="<?php echo $site['title']; ?>">
+    <meta property="og:description" content="<?php echo $site['description']; ?>">
+    <meta property="og:image" content="/assets/images/og-image.jpg">
+    <meta property="og:url" content="https://hacikisladernegi.org">
+    <link rel="icon" href="<?php echo $site['favicon']; ?>" type="image/x-icon">
+    <title><?php echo $site['title']; ?></title>
+    
+    <!-- CSS Libraries -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="/assets/styles/home.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar with Contact Info and Social Media -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span class="me-3"><i class="fas fa-phone-alt"></i> <?php echo $contact['phone']; ?></span>
+                    <span><i class="fas fa-envelope"></i> <?php echo $contact['email']; ?></span>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="d-inline-block me-3" id="live-clock"></div>
+                    <?php foreach ($social_media as $social): ?>
+                        <a href="<?php echo $social['url']; ?>" class="text-white me-2">
+                            <i class="fab fa-<?php echo strtolower($social['platform']); ?>"></i>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header with Navigation -->
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.php">
+                    <img src="<?php echo $site['logo']; ?>" alt="Dernek Logo" height="60">
+                    <span class="brand-text d-none d-sm-block"><?php echo $site['title']; ?></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <?php foreach ($navigation as $nav): ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?php echo $nav['url']; ?>">
+                                    <i class="<?php echo $nav['icon']; ?>"></i> <?php echo $nav['title']; ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Layout Container -->
+    <div class="layout-container">
+        <!-- Left Sidebar -->
+        <aside class="side-panel">
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <h5>Hızlı Erişim</h5>
+                <?php foreach ($quick_links as $link): ?>
+                    <a href="<?php echo $link['url']; ?>" class="quick-action-btn">
+                        <i class="<?php echo $link['icon']; ?>"></i> <?php echo $link['title']; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Announcement Ticker -->
+            <div class="announcement-ticker">
+                <marquee behavior="scroll" direction="left">
+                    <?php echo $announcement['message']; ?>
+                </marquee>
+            </div>
+
+            <!-- President Section -->
+            <section class="president-section text-center p-5 bg-light rounded-4">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <img src="<?php echo $president['image']; ?>" alt="Dernek Başkanı" class="president-image rounded-circle shadow-lg mb-4">
+                    </div>
+                    <div class="col-md-8 text-md-start">
+                        <h3 class="fw-bold mb-3"><?php echo $president['name']; ?></h3>
+                        <p class="text-primary fw-bold mb-3"><?php echo $president['title']; ?></p>
+                        <p class="lead">"<?php echo $president['message']; ?>"</p>
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-outline-primary me-2">Mesajın Tamamı</a>
+                            <a href="iletisim.php" class="btn btn-primary">İletişime Geç</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-container">
+                <div class="row">
+                    <?php foreach ($stats as $stat): ?>
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item">
+                                <h3><?php echo $stat['value']; ?></h3>
+                                <p><?php echo $stat['label']; ?></p>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section class="news-section mt-4">
+                <h4 class="mb-4">Son Haberler</h4>
+                <div class="row">
+                    <?php foreach ($news as $item): ?>
+                        <div class="col-md-4">
+                            <div class="news-card rounded-4 overflow-hidden shadow-sm">
+                                <img src="<?php echo $item['image']; ?>" class="card-img-top" alt="<?php echo $item['title']; ?>">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <small class="text-primary fw-bold"><i class="fas fa-clock me-1"></i><?php echo $item['date']; ?></small>
+                                        <span class="badge bg-primary"><?php echo $item['badge']; ?></span>
+                                    </div>
+                                    <h5 class="card-title"><?php echo $item['title']; ?></h5>
+                                    <p class="card-text text-muted"><?php echo $item['description']; ?></p>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+            <!-- Projects Showcase -->
+            <section class="projects-section mt-4">
+                <h4 class="mb-4">Projeler</h4>
+                <div class="project-carousel">
+                    <div id="projectCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <?php foreach ($gallery as $index => $image): ?>
+                                <div class="carousel-item <?php echo $index === 0 ? 'active' : ''; ?>">
+                                    <img src="<?php echo $image['thumb']; ?>" class="d-block w-100" alt="<?php echo $image['title']; ?>">
+                                    <div class="carousel-caption">
+                                        <h5><?php echo $image['title']; ?></h5>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Calendar -->
+            <section class="events-section mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0">Yaklaşan Etkinlikler</h4>
+                    <a href="etkinlikler.php" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-calendar-alt me-1"></i>Tüm Etkinlikler
+                    </a>
+                </div>
+                <div class="row">
+                    <?php foreach ($events as $event): ?>
+                        <div class="col-md-4 mb-3">
+                            <div class="event-card p-4 bg-light rounded-4 shadow-sm h-100 position-relative overflow-hidden">
+                                <div class="event-category-badge position-absolute top-0 end-0 m-3">
+                                    <span class="badge bg-primary"><?php echo $event['category']; ?></span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="date-badge bg-primary text-white rounded-3 p-2 me-3">
+                                        <span class="d-block text-center fs-5"><?php echo date('d', strtotime($event['date'])); ?></span>
+                                        <small class="d-block text-center text-uppercase"><?php echo date('M', strtotime($event['date'])); ?></small>
+                                        <small class="d-block text-center"><?php echo date('Y', strtotime($event['date'])); ?></small>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1"><?php echo $event['title']; ?></h5>
+                                        <small class="text-muted">
+                                            <i class="fas fa-map-marker-alt me-1"></i><?php echo $event['location']; ?>
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="event-description mb-3">
+                                    <p class="small text-muted mb-2"><?php echo $event['description']; ?></p>
+                                    <div class="event-details">
+                                        <div class="mb-2">
+                                            <i class="fas fa-clock me-2 text-primary"></i>
+                                            <small><?php echo $event['time']; ?></small>
+                                        </div>
+                                        <div class="mb-2">
+                                            <i class="fas fa-users me-2 text-primary"></i>
+                                            <small>Katılımcı: <?php echo $event['participants']; ?></small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <a href="#" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-info-circle me-1"></i>Detaylar
+                                    </a>
+                                    <a href="#" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-calendar-plus me-1"></i>Katıl
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+            <!-- Enhanced Gallery Section -->
+            <section class="gallery-section mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>Foto Galeri</h4>
+                    <a href="galeri.php" class="btn btn-outline-primary">
+                        <i class="fas fa-images"></i> Tüm Galeri
+                    </a>
+                </div>
+                <div class="gallery-container">
+                    <button class="gallery-nav gallery-prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="gallery-nav gallery-next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="row g-3 gallery-slider">
+                        <?php foreach ($gallery as $image): ?>
+                            <div class="col-md-3 col-6 gallery-item">
+                                <a href="<?php echo $image['full']; ?>" data-lightbox="gallery" data-title="<?php echo $image['title']; ?>">
+                                    <img src="<?php echo $image['thumb']; ?>" class="img-fluid rounded" alt="<?php echo $image['title']; ?>">
+                                </a>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="side-panel">
+            <!-- Advertisements -->
+            <div class="ad-section mb-4">
+                <div class="ad-space p-3 text-center">
+                    <h6>Reklam Alanı</h6>
+                    <a href="<?php echo $advertisement['url']; ?>" target="_blank">
+                        <img src="<?php echo $advertisement['image']; ?>" class="img-fluid" alt="Reklam">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Support Section -->
+            <div class="support-section">
+                <h5>Destek Ol</h5>
+                <p class="small">Köyümüzün gelişimine katkıda bulunmak için:</p>
+                <a href="bagis.php" class="btn btn-primary w-100 mb-2">
+                    <i class="fas fa-heart"></i> Bağış Yap
+                </a>
+                <a href="uyeol.php" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-user-plus"></i> Üye Ol
+                </a>
+                <a href="girisyap.php" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-user-plus"></i> Giriş Yap
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5><?php echo $site['title']; ?></h5>
+                    <p>1998'den beri köyümüzün gelişimi için çalışıyoruz.</p>
+                    <div class="social-links mt-3">
+                        <?php foreach ($social_media as $social): ?>
+                            <a href="<?php echo $social['url']; ?>" class="text-white me-3">
+                                <i class="fab fa-<?php echo strtolower($social['platform']); ?>"></i>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Hızlı Bağlantılar</h5>
+                    <ul class="list-unstyled">
+                        <?php foreach ($navigation as $nav): ?>
+                            <li><a href="<?php echo $nav['url']; ?>" class="text-white"><?php echo $nav['title']; ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>İletişim</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> <?php echo $contact['address']; ?></li>
+                        <li><i class="fas fa-phone me-2"></i> <?php echo $contact['phone']; ?></li>
+                        <li><i class="fas fa-envelope me-2"></i> <?php echo $contact['email']; ?></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Bülten</h5>
+                    <p>Gelişmelerden haberdar olmak için bültenimize abone olun.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="E-posta adresiniz">
+                        <button class="btn btn-primary">Abone Ol</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0"><?php echo $site['copyright']; ?></p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="https://teymensel.com" class="text-white">TeymenselDKS V1.1</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/scripts/home.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Gallery Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.gallery-item');
+        const slideCount = slides.length;
+        const slidesPerView = window.innerWidth < 768 ? 2 : 4;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i >= index && i < index + slidesPerView) {
+                    slide.style.display = 'block';
+                } else {
+                    slide.style.display = 'none';
+                }
+            });
+        }
+
+        document.querySelector('.gallery-prev').addEventListener('click', () => {
+            currentSlide = Math.max(0, currentSlide - 1);
+            showSlide(currentSlide);
+        });
+
+        document.querySelector('.gallery-next').addEventListener('click', () => {
+            currentSlide = Math.min(slideCount - slidesPerView, currentSlide + 1);
+            showSlide(currentSlide);
+        });
+
+        // Initialize gallery
+        showSlide(0);
+    </script>
+</body>
+</html>

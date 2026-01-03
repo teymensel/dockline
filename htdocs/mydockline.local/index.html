@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to mydockline.local - Dockline Control Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-text {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+        
+        .info-box {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: left;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .success {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .domain-info {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .timestamp {
+            margin-top: 2rem;
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🏗️ DOCKLINE</div>
+        <div class="welcome-text">Control Panel - Local Domain Active!</div>
+        
+        <div class="success">✅ mydockline.local is working perfectly!</div>
+        
+        <div class="info-box">
+            <h3>Domain Information:</h3>
+            <div class="domain-info">
+                <strong>Domain:</strong> mydockline.local<br>
+                <strong>Document Root:</strong> C:/dockline/htdocs/mydockline.local/<br>
+                <strong>Status:</strong> Active and Configured<br>
+                <strong>SSL:</strong> Ready for SSL Certificate Installation
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>🔧 Server Management</h3>
+                <p>Apache, MySQL, PHP services</p>
+            </div>
+            
+            <div class="feature">
+                <h3>📊 Real-Time Analytics</h3>
+                <p>Monitor visitors and traffic</p>
+            </div>
+            
+            <div class="feature">
+                <h3>🔒 Security Manager</h3>
+                <p>IP banning and protection</p>
+            </div>
+            
+            <div class="feature">
+                <h3>🌐 Domain Control</h3>
+                <p>Virtual host management</p>
+            </div>
+        </div>
+        
+        <div class="timestamp">
+            Domain configured successfully at: <span id="datetime"></span>
+        </div>
+    </div>
+
+    <script>
+        // Show current date and time
+        document.getElementById('datetime').textContent = new Date().toLocaleString('tr-TR');
+        
+        // Add some dynamic effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                feature.style.animationDelay = `${index * 0.2}s`;
+                feature.style.animation = 'fadeInUp 0.8s ease forwards';
+            });
+        });
+        
+        // CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

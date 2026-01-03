@@ -1,0 +1,119 @@
+{
+    "site": {
+        "title": "Hacıkışla Köyü Derneği",
+        "description": "Hacıkışla Köyü Derneği resmi web sitesi.",
+        "keywords": "Hacıkışla, Köy Derneği, Hendek, Sakarya, Köy Gelişimi",
+        "author": "Hacıkışla Köyü Derneği",
+        "copyright": "© 2025 Hacıkışla Köyü Derneği. Tüm hakları saklıdır.",
+        "logo": "/system/image/logo.jpg",
+        "favicon": "/system/image/favicon.ico"
+    },
+    "contact": {
+        "phone": "+90 555 706 76 81",
+        "email": "info@hacikisladernegi.org",
+        "address": "Hacıkışla Köyü / Hendek Sakarya"
+    },
+    "social_media": {
+        "facebook": "https://facebook.com/hacikisladernegi",
+        "twitter": "https://twitter.com/hacikisladernegi",
+        "instagram": "https://instagram.com/hacikisladernegi",
+        "youtube": "https://youtube.com/hacikisladernegi"
+    },
+    "president": {
+        "name": "Mahmut Cihan",
+        "title": "Dernek Başkanı",
+        "image": "/system/image/mahmut_cihan.png",
+        "message": "Köyümüzün gelişimi ve refahı için çalışmaya devam ediyoruz."
+    },
+    "announcement": "ÖNEMLİ DUYURU: Site Bakım Aşamasındadır!",
+    "advertisement": {
+        "image": "https://psp-logos.uptimerobot.com/logos/2741266_501009_remove-bg.ai_1732286682184(1).png",
+        "url": "https://neferhost.com"
+    },
+    "whatsapp": {
+        "phone": "+905557067681",
+        "message": "Merhaba 👋 Size nasıl yardımcı olabiliriz?"
+    },
+    "quick_links": [
+        {"title": "Bağış Yap", "icon": "fas fa-hand-holding-heart", "url": "#"},
+        {"title": "Kan Bankası", "icon": "fas fa-tint", "url": "#"},
+        {"title": "Burs Başvuru", "icon": "fas fa-graduation-cap", "url": "#"},
+        {"title": "Üyelik", "icon": "fas fa-users", "url": "#"}
+    ],
+    "navigation": [
+        {"title": "Ana Sayfa", "icon": "fas fa-home", "url": "index.php"},
+        {"title": "Tarihçemiz", "icon": "fas fa-info-circle", "url": "tarihce.php"},
+        {"title": "Tüzük", "icon": "fas fa-newspaper", "url": "tuzuk.php"},
+        {"title": "Projeler", "icon": "fas fa-project-diagram", "url": "#"},
+        {"title": "Etkinlikler", "icon": "fas fa-calendar-alt", "url": "etkinlikler.php"},
+        {"title": "İletişim", "icon": "fas fa-phone", "url": "iletisim.php"}
+    ],
+    "news": [
+        {
+            "title": "Yeni Proje Başlattık",
+            "description": "Köyümüzün altyapı çalışmaları için yeni bir proje başlattık.",
+            "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBGGHV-eS_1zAExIS2L_a_yxaA4C61ukATWA&s",
+            "date": "2 saat önce",
+            "badge": "Yeni"
+        },
+        {
+            "title": "Burs Töreni",
+            "description": "Bu yıl 50 öğrencimize daha burs imkanı sağladık.",
+            "image": "https://www.faturamatik.com.tr/tr/contents/images/burs.jpg",
+            "date": "1 gün önce",
+            "badge": "Duyuru"
+        },
+        {
+            "title": "Köy Şenliği",
+            "description": "Geleneksel köy şenliğimizin tarihi belli oldu.",
+            "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUey6kRZRD94bYKNTAv85d0OMW7TsGz_4yWg&s",
+            "date": "2 gün önce",
+            "badge": "Etkinlik"
+        }
+    ],
+    "events": [
+        {
+            "title": "Köy Şenliği",
+            "date": "15 Temmuz 2025",
+            "time": "14:00 - 22:00",
+            "location": "Köy Meydanı",
+            "description": "Geleneksel yaz şenliğimiz bu yıl daha kapsamlı bir programla gerçekleştirilecek.",
+            "category": "Kültürel",
+            "participants": "250+"
+        },
+        {
+            "title": "Burs Töreni",
+            "date": "20 Temmuz 2025",
+            "time": "10:00 - 12:00",
+            "location": "Köy Konağı",
+            "description": "2025-2026 eğitim yılı burs töreni ve öğrenci buluşması.",
+            "category": "Eğitim",
+            "participants": "50 Öğrenci"
+        },
+        {
+            "title": "Sağlık Taraması",
+            "date": "25 Temmuz 2025",
+            "time": "09:00 - 17:00",
+            "location": "Sağlık Ocağı",
+            "description": "Köy sakinleri için ücretsiz genel sağlık taraması.",
+            "category": "Sağlık",
+            "participants": "3 Doktor"
+        }
+    ],
+    "gallery": [
+        {"id": 1, "thumb": "/system/image/drone_kolbasar.jpg", "full": "/system/image/drone_kolbasar.jpg", "title": "Köy Manzarası"},
+        {"id": 2, "thumb": "/system/image/resim_toplu.jpg", "full": "/system/image/resim_toplu.jpg", "title": "Dernek Etkinliği"},
+        {"id": 3, "thumb": "/system/image/resim_anonim_1.jpg", "full": "/system/image/gunbatimi.jpg", "title": "Gün Batımı"},
+        {"id": 4, "thumb": "/system/image/resim_anonim_2.jpg", "full": "/system/image/orman_yolu.jpg", "title": "Orman Yolu"},
+        {"id": 5, "thumb": "/system/image/resim_anonim_3.jpg", "full": "/system/image/sehir_manzara.jpg", "title": "Şehir Manzarası"},
+        {"id": 6, "thumb": "/system/image/resim_anonim_7.jpg", "full": "/system/image/gokyuzu.jpg", "title": "Gökyüzü ve Bulutlar"},
+        {"id": 7, "thumb": "/system/image/resim_anonim_5.jpg", "full": "/system/image/nehir.jpg", "title": "Nehir Kenarı"},
+        {"id": 8, "thumb": "/system/image/resim_anonim_6.jpg", "full": "/system/image/kış_manzara.jpg", "title": "Kış Manzarası"}
+    ],
+    "stats": [
+        {"value": "1250+", "label": "Üye Sayısı"},
+        {"value": "45+", "label": "Tamamlanan Proje"},
+        {"value": "150+", "label": "Burslu Öğrenci"},
+        {"value": "25+", "label": "Yıllık Tecrübe"}
+    ]
+}

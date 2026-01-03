@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Dashboard - Dockline Control Panel</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            /* Dark Theme Colors */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border-color: #374151;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #06b6d4;
+            
+            /* Security Status Colors */
+            --threat-high: #dc2626;
+            --threat-medium: #f59e0b;
+            --threat-low: #10b981;
+            --blocked-color: #7c3aed;
+            --whitelisted-color: #059669;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .security-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .sidebar-nav {
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+            background: var(--bg-primary);
+        }
+
+        .content-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-description {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Security Stats */
+        .security-stat {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-high { color: var(--threat-high); }
+        .stat-medium { color: var(--threat-medium); }
+        .stat-low { color: var(--threat-low); }
+        .stat-blocked { color: var(--blocked-color); }
+        .stat-whitelisted { color: var(--whitelisted-color); }
+
+        /* Security Events */
+        .event-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .event-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .event-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+        }
+
+        .event-icon.high { background: var(--threat-high); }
+        .event-icon.medium { background: var(--threat-medium); }
+        .event-icon.low { background: var(--threat-low); }
+        .event-icon.info { background: var(--info-color); }
+
+        .event-content {
+            flex: 1;
+        }
+
+        .event-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .event-details {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .event-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* IP Management */
+        .ip-input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .ip-input {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .ip-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .ip-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .ip-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .ip-address {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .ip-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-small {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        /* Status Indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-active { background: var(--success-color); }
+        .status-warning { background: var(--warning-color); }
+        .status-danger { background: var(--danger-color); }
+
+        /* Charts */
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* Security Config */
+        .config-section {
+            margin-bottom: 2rem;
+        }
+
+        .config-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .config-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .config-label {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .config-description {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--success-color);
+        }
+
+        .toggle-handle {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+        }
+
+        .toggle-switch.active .toggle-handle {
+            transform: translateX(26px);
+        }
+
+        /* Loading States */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="security-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <i class="fas fa-shield-alt"></i>
+                    Security Center
+                </div>
+                <div class="sidebar-subtitle">Advanced Threat Protection</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="#overview" class="nav-link active" data-section="overview">
+                        <i class="fas fa-chart-line"></i>
+                        Overview
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#threats" class="nav-link" data-section="threats">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Threat Detection
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#firewall" class="nav-link" data-section="firewall">
+                        <i class="fas fa-shield"></i>
+                        IP Management
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#events" class="nav-link" data-section="events">
+                        <i class="fas fa-list-alt"></i>
+                        Security Events
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#config" class="nav-link" data-section="config">
+                        <i class="fas fa-cog"></i>
+                        Configuration
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <div id="overview" class="content-section active">
+                <div class="content-header">
+                    <h1 class="page-title">Security Overview</h1>
+                    <p class="page-description">Real-time security monitoring and threat analysis</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Security Stats -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Security Status
+                            </div>
+                        </div>
+                        <div id="security-stats">
+                            <div class="loading">
+                                <div class="spinner"></div> Loading security stats...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Threat Level -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Threat Level
+                            </div>
+                        </div>
+                        <div id="threat-level">
+                            <div class="security-stat">
+                                <div class="stat-value stat-low" id="current-threat-level">LOW</div>
+                                <div class="stat-label">Current Threat Level</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-clock"></i>
+                                Recent Activity
+                            </div>
+                        </div>
+                        <div id="recent-activity" class="event-list">
+                            <div class="loading">
+                                <div class="spinner"></div> Loading recent events...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attack Patterns Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-chart-area"></i>
+                                Attack Patterns
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="attackPatternsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threats Section -->
+            <div id="threats" class="content-section">
+                <div class="content-header">
+                    <h1 class="page-title">Threat Detection</h1>
+                    <p class="page-description">Advanced threat analysis and intrusion detection</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Active Threats -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-bug"></i>
+                                Active Threats
+                            </div>
+                        </div>
+                        <div id="active-threats" class="event-list">
+                            <div class="loading">
+                                <div class="spinner"></div> Scanning for threats...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suspicious IPs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-eye"></i>
+                                Suspicious IPs
+                            </div>
+                        </div>
+                        <div id="suspicious-ips" class="ip-list">
+                            <div class="loading">
+                                <div class="spinner"></div> Analyzing IP patterns...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firewall Section -->
+            <div id="firewall" class="content-section">
+                <div class="content-header">
+                    <h1 class="page-title">IP Management</h1>
+                    <p class="page-description">Manage blocked and whitelisted IP addresses</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Block IP -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-ban"></i>
+                                Block IP Address
+                            </div>
+                        </div>
+                        <div class="ip-input-group">
+                            <input type="text" id="block-ip-input" class="ip-input" placeholder="Enter IP address...">
+                            <button class="btn btn-danger" onclick="blockIP()">
+                                <i class="fas fa-ban"></i> Block
+                            </button>
+                        </div>
+                        <div class="ip-input-group">
+                            <input type="text" id="block-reason-input" class="ip-input" placeholder="Reason (optional)...">
+                        </div>
+                    </div>
+
+                    <!-- Whitelist IP -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-check-circle"></i>
+                                Whitelist IP Address
+                            </div>
+                        </div>
+                        <div class="ip-input-group">
+                            <input type="text" id="whitelist-ip-input" class="ip-input" placeholder="Enter IP address...">
+                            <button class="btn btn-success" onclick="whitelistIP()">
+                                <i class="fas fa-check"></i> Whitelist
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Blocked IPs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-list"></i>
+                                Blocked IPs
+                            </div>
+                        </div>
+                        <div id="blocked-ips-list" class="ip-list">
+                            <div class="loading">
+                                <div class="spinner"></div> Loading blocked IPs...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Whitelisted IPs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-shield-check"></i>
+                                Whitelisted IPs
+                            </div>
+                        </div>
+                        <div id="whitelisted-ips-list" class="ip-list">
+                            <div class="loading">
+                                <div class="spinner"></div> Loading whitelisted IPs...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div id="events" class="content-section">
+                <div class="content-header">
+                    <h1 class="page-title">Security Events</h1>
+                    <p class="page-description">Detailed security event log and analysis</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-history"></i>
+                            Event Log
+                        </div>
+                    </div>
+                    <div id="security-events" class="event-list">
+                        <div class="loading">
+                            <div class="spinner"></div> Loading security events...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Section -->
+            <div id="config" class="content-section">
+                <div class="content-header">
+                    <h1 class="page-title">Security Configuration</h1>
+                    <p class="page-description">Configure security monitoring settings</p>
+                </div>
+
+                <div class="card">
+                    <div class="config-section">
+                        <div class="config-title">General Security</div>
+                        
+                        <div class="config-item">
+                            <div>
+                                <div class="config-label">Enable Security Monitor</div>
+                                <div class="config-description">Activate real-time threat detection</div>
+                            </div>
+                            <div class="toggle-switch active" data-config="enabled">
+                                <div class="toggle-handle"></div>
+                            </div>
+                        </div>
+
+                        <div class="config-item">
+                            <div>
+                                <div class="config-label">DDoS Protection</div>
+                                <div class="config-description">Detect and prevent DDoS attacks</div>
+                            </div>
+                            <div class="toggle-switch active" data-config="ddosProtection">
+                                <div class="toggle-handle"></div>
+                            </div>
+                        </div>
+
+                        <div class="config-item">
+                            <div>
+                                <div class="config-label">SQL Injection Detection</div>
+                                <div class="config-description">Monitor for SQL injection attempts</div>
+                            </div>
+                            <div class="toggle-switch active" data-config="sqlInjectionDetection">
+                                <div class="toggle-handle"></div>
+                            </div>
+                        </div>
+
+                        <div class="config-item">
+                            <div>
+                                <div class="config-label">XSS Protection</div>
+                                <div class="config-description">Cross-site scripting protection</div>
+                            </div>
+                            <div class="toggle-switch active" data-config="xssProtection">
+                                <div class="toggle-handle"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <div class="config-title">Geographic Restrictions</div>
+                        
+                        <div class="config-item">
+                            <div>
+                                <div class="config-label">Enable Geo-blocking</div>
+                                <div class="config-description">Block requests from specific countries</div>
+                            </div>
+                            <div class="toggle-switch" data-config="geoBlocking">
+                                <div class="toggle-handle"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" onclick="saveSecurityConfig()">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetSecurityConfig()">
+                            <i class="fas fa-undo"></i> Reset to Defaults
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Global variables
+        let socket;
+        let attackPatternsChart;
+        let securityConfig = {
+            enabled: true,
+            ddosProtection: true,
+            sqlInjectionDetection: true,
+            xssProtection: true,
+            geoBlocking: false
+        };
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSocket();
+            initializeCharts();
+            initializeNavigation();
+            initializeToggles();
+            loadSecurityData();
+            
+            // Auto-refresh data every 30 seconds
+            setInterval(() => {
+                loadSecurityData();
+            }, 30000);
+        });
+
+        // Socket.IO initialization
+        function initializeSocket() {
+            socket = io();
+            
+            socket.on('connect', () => {
+                console.log('Connected to security dashboard');
+                socket.emit('requestSecurityStats');
+            });
+
+            socket.on('advancedSecurityEvent', (event) => {
+                addSecurityEvent(event);
+                updateThreatLevel();
+            });
+
+            socket.on('ipBlocked', (data) => {
+                loadBlockedIPs();
+                showNotification(`IP ${data.ip} has been blocked`, 'danger');
+            });
+
+            socket.on('ipUnblocked', (data) => {
+                loadBlockedIPs();
+                showNotification(`IP ${data.ip} has been unblocked`, 'success');
+            });
+
+            socket.on('securityStats', (stats) => {
+                updateSecurityStats(stats);
+            });
+        }
+
+        // Initialize charts
+        function initializeCharts() {
+            const ctx = document.getElementById('attackPatternsChart').getContext('2d');
+            attackPatternsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Attack Attempts',
+                        data: [],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#cbd5e1'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#64748b' },
+                            grid: { color: '#374151' }
+                        },
+                        y: {
+                            ticks: { color: '#64748b' },
+                            grid: { color: '#374151' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Navigation handling
+        function initializeNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    link.classList.add('active');
+                    const sectionId = link.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+        }
+
+        // Toggle switches
+        function initializeToggles() {
+            const toggles = document.querySelectorAll('.toggle-switch');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    toggle.classList.toggle('active');
+                    const configKey = toggle.getAttribute('data-config');
+                    securityConfig[configKey] = toggle.classList.contains('active');
+                });
+            });
+        }
+
+        // Load security data
+        async function loadSecurityData() {
+            try {
+                await Promise.all([
+                    loadSecurityStats(),
+                    loadSecurityEvents(),
+                    loadBlockedIPs(),
+                    loadSuspiciousIPs()
+                ]);
+            } catch (error) {
+                console.error('Error loading security data:', error);
+            }
+        }
+
+        // Load security statistics
+        async function loadSecurityStats() {
+            try {
+                const response = await fetch('/api/security/stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateSecurityStats(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading security stats:', error);
+            }
+        }
+
+        // Update security statistics display
+        function updateSecurityStats(stats) {
+            const statsContainer = document.getElementById('security-stats');
+            
+            statsContainer.innerHTML = `
+                <div class="security-stat">
+                    <div class="stat-value stat-blocked">${stats.blockedIPs || 0}</div>
+                    <div class="stat-label">Blocked IPs</div>
+                </div>
+                <div class="security-stat">
+                    <div class="stat-value stat-high">${stats.threats || 0}</div>
+                    <div class="stat-label">Active Threats</div>
+                </div>
+                <div class="security-stat">
+                    <div class="stat-value stat-medium">${stats.attacks || 0}</div>
+                    <div class="stat-label">Attacks Today</div>
+                </div>
+                <div class="security-stat">
+                    <div class="stat-value stat-whitelisted">${stats.whitelisted || 0}</div>
+                    <div class="stat-label">Whitelisted IPs</div>
+                </div>
+            `;
+
+            updateThreatLevel(stats.threatLevel || 'LOW');
+        }
+
+        // Update threat level
+        function updateThreatLevel(level = 'LOW') {
+            const threatElement = document.getElementById('current-threat-level');
+            threatElement.textContent = level;
+            threatElement.className = `stat-value stat-${level.toLowerCase()}`;
+        }
+
+        // Load security events
+        async function loadSecurityEvents() {
+            try {
+                const response = await fetch('/api/security/advanced-events?limit=10');
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateSecurityEvents(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading security events:', error);
+                // Fallback to basic events
+                const response = await fetch('/api/security/events?limit=10');
+                const basicData = await response.json();
+                updateSecurityEvents(basicData);
+            }
+        }
+
+        // Update security events display
+        function updateSecurityEvents(events) {
+            const containers = [
+                document.getElementById('recent-activity'),
+                document.getElementById('security-events')
+            ];
+
+            const eventsHtml = events.map(event => `
+                <div class="event-item fade-in">
+                    <div class="event-icon ${event.severity || 'info'}">
+                        <i class="fas fa-${getEventIcon(event.type)}"></i>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-title">${event.message}</div>
+                        <div class="event-details">IP: ${event.ip} | Type: ${event.type}</div>
+                    </div>
+                    <div class="event-time">${formatTime(event.timestamp)}</div>
+                </div>
+            `).join('');
+
+            containers.forEach(container => {
+                if (container) {
+                    container.innerHTML = eventsHtml || '<div class="loading">No events found</div>';
+                }
+            });
+        }
+
+        // Load blocked IPs
+        async function loadBlockedIPs() {
+            try {
+                const response = await fetch('/api/security/blocked-ips');
+                const data = await response.json();
+                
+                const blockedList = Array.isArray(data) ? data : (data.success ? data.data : []);
+                updateIPList('blocked-ips-list', blockedList, 'unblock');
+            } catch (error) {
+                console.error('Error loading blocked IPs:', error);
+            }
+        }
+
+        // Load suspicious IPs
+        async function loadSuspiciousIPs() {
+            try {
+                const response = await fetch('/api/security/suspicious-ips');
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateSuspiciousIPs(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading suspicious IPs:', error);
+            }
+        }
+
+        // Update suspicious IPs display
+        function updateSuspiciousIPs(ips) {
+            const container = document.getElementById('suspicious-ips');
+            if (!container) return;
+
+            if (!ips || ips.length === 0) {
+                container.innerHTML = '<div class="loading">No suspicious activity detected</div>';
+                return;
+            }
+
+            const ipsHtml = ips.map(ipData => `
+                <div class="ip-item">
+                    <div>
+                        <div class="ip-address">${ipData.ip}</div>
+                        <div class="event-details">Risk Score: ${ipData.riskScore || 'Unknown'}</div>
+                    </div>
+                    <div class="ip-actions">
+                        <button class="btn btn-danger btn-small" onclick="blockSuspiciousIP('${ipData.ip}')">
+                            <i class="fas fa-ban"></i> Block
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = ipsHtml;
+        }
+
+        // Update IP lists
+        function updateIPList(containerId, ips, actionType) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            if (!ips || ips.length === 0) {
+                container.innerHTML = '<div class="loading">No IPs found</div>';
+                return;
+            }
+
+            const ipsHtml = ips.map(ipData => `
+                <div class="ip-item">
+                    <div>
+                        <div class="ip-address">${ipData.ip || ipData}</div>
+                        <div class="event-details">${ipData.reason || 'No reason provided'}</div>
+                    </div>
+                    <div class="ip-actions">
+                        <button class="btn ${actionType === 'unblock' ? 'btn-success' : 'btn-danger'} btn-small" 
+                                onclick="${actionType}IP('${ipData.ip || ipData}')">
+                            <i class="fas fa-${actionType === 'unblock' ? 'check' : 'ban'}"></i> 
+                            ${actionType === 'unblock' ? 'Unblock' : 'Block'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = ipsHtml;
+        }
+
+        // Block IP function
+        async function blockIP() {
+            const ipInput = document.getElementById('block-ip-input');
+            const reasonInput = document.getElementById('block-reason-input');
+            const ip = ipInput.value.trim();
+            
+            if (!ip) {
+                showNotification('Please enter an IP address', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/security/block-ip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        ip: ip, 
+                        reason: reasonInput.value.trim() || 'Manual block via dashboard'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    ipInput.value = '';
+                    reasonInput.value = '';
+                    loadBlockedIPs();
+                } else {
+                    showNotification(data.error || 'Failed to block IP', 'danger');
+                }
+            } catch (error) {
+                showNotification('Error blocking IP: ' + error.message, 'danger');
+            }
+        }
+
+        // Unblock IP function
+        async function unblockIP(ip) {
+            try {
+                const response = await fetch('/api/security/unblock-ip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ip: ip })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    loadBlockedIPs();
+                } else {
+                    showNotification(data.error || 'Failed to unblock IP', 'danger');
+                }
+            } catch (error) {
+                showNotification('Error unblocking IP: ' + error.message, 'danger');
+            }
+        }
+
+        // Whitelist IP function
+        async function whitelistIP() {
+            const ipInput = document.getElementById('whitelist-ip-input');
+            const ip = ipInput.value.trim();
+            
+            if (!ip) {
+                showNotification('Please enter an IP address', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/security/whitelist-ip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ip: ip })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    ipInput.value = '';
+                    // Reload whitelist if we have that endpoint
+                } else {
+                    showNotification(data.error || 'Failed to whitelist IP', 'danger');
+                }
+            } catch (error) {
+                showNotification('Error whitelisting IP: ' + error.message, 'danger');
+            }
+        }
+
+        // Block suspicious IP
+        async function blockSuspiciousIP(ip) {
+            try {
+                const response = await fetch('/api/security/block-ip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        ip: ip, 
+                        reason: 'Blocked due to suspicious activity'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    loadBlockedIPs();
+                    loadSuspiciousIPs();
+                } else {
+                    showNotification(data.error || 'Failed to block IP', 'danger');
+                }
+            } catch (error) {
+                showNotification('Error blocking IP: ' + error.message, 'danger');
+            }
+        }
+
+        // Save security configuration
+        async function saveSecurityConfig() {
+            try {
+                const response = await fetch('/api/security/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ config: securityConfig })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                } else {
+                    showNotification(data.error || 'Failed to save configuration', 'danger');
+                }
+            } catch (error) {
+                showNotification('Error saving configuration: ' + error.message, 'danger');
+            }
+        }
+
+        // Reset security configuration
+        function resetSecurityConfig() {
+            securityConfig = {
+                enabled: true,
+                ddosProtection: true,
+                sqlInjectionDetection: true,
+                xssProtection: true,
+                geoBlocking: false
+            };
+
+            // Update toggle switches
+            document.querySelectorAll('.toggle-switch').forEach(toggle => {
+                const configKey = toggle.getAttribute('data-config');
+                if (securityConfig[configKey]) {
+                    toggle.classList.add('active');
+                } else {
+                    toggle.classList.remove('active');
+                }
+            });
+
+            showNotification('Configuration reset to defaults', 'info');
+        }
+
+        // Add new security event
+        function addSecurityEvent(event) {
+            const container = document.getElementById('recent-activity');
+            if (!container) return;
+
+            const eventHtml = `
+                <div class="event-item fade-in">
+                    <div class="event-icon ${event.severity || 'info'}">
+                        <i class="fas fa-${getEventIcon(event.type)}"></i>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-title">${event.message}</div>
+                        <div class="event-details">IP: ${event.ip} | Type: ${event.type}</div>
+                    </div>
+                    <div class="event-time">${formatTime(event.timestamp)}</div>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('afterbegin', eventHtml);
+
+            // Keep only last 10 events
+            const events = container.querySelectorAll('.event-item');
+            if (events.length > 10) {
+                events[events.length - 1].remove();
+            }
+        }
+
+        // Utility functions
+        function getEventIcon(type) {
+            const icons = {
+                'block': 'ban',
+                'unblock': 'check',
+                'error': 'exclamation-triangle',
+                'info': 'info-circle',
+                'warning': 'exclamation',
+                'ddos': 'shield-alt',
+                'sql_injection': 'database',
+                'xss': 'code',
+                'brute_force': 'key',
+                'suspicious': 'eye'
+            };
+            return icons[type] || 'info-circle';
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleTimeString();
+        }
+
+        function showNotification(message, type = 'info') {
+            // Simple notification system
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background: var(--${type === 'success' ? 'success' : type === 'danger' ? 'danger' : type === 'warning' ? 'warning' : 'info'}-color);
+                color: white;
+                border-radius: 8px;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

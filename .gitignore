@@ -1,0 +1,61 @@
+# Log dosyaları
+logs/
+*.log
+apache/logs/*
+mysql/data/*.log
+
+# Geçici dosyalar
+temp/
+*.tmp
+
+# Veritabanı dosyaları
+mysql/data/
+!mysql/data/.gitkeep
+
+# Yedek dosyalar
+*.bak
+*.backup
+mysql/backup/*
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE dosyaları
+.vscode/
+.vs/
+.history/
+.idea/
+*.swp
+*.swo
+
+# PHP session dosyaları
+sess_*
+
+# .NET / C#
+bin/
+obj/
+publish/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+# Large files / Binary
+DocklineControlPanel-Linux-x64-v2.0.zip
+mysqlyedek/
+mysql/backup/
+phpMyAdmin/
+apache/bin/
+apache/modules/
+mysql/bin/
+php/ext/
+postgresql/
+filezilla/
+build_log*.txt
+build_output*.txt
+*.zip
+*.rar
+*.7z
+

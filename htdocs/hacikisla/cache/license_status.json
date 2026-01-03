@@ -1,0 +1,50 @@
+{
+    "last_check": 1766056407,
+    "last_check_formatted": "18.12.2025 12:13:27",
+    "license_key_masked": "23F9F*****",
+    "domain": "localhost",
+    "status": "success",
+    "message": "Lisans başarıyla doğrulandı.",
+    "data": {
+        "product": "TDKS",
+        "type": "web",
+        "owner": "Mahmut Cİhan",
+        "status": "active",
+        "start_date": "2025-11-22 00:32:14",
+        "first_used_at": "2025-12-16 14:22:40",
+        "last_check_time": "2025-12-18 11:13:26",
+        "expire_date": "2026-02-04 00:00:00",
+        "days_left": 47,
+        "features": [],
+        "custom_message": "aaa",
+        "usage_stats": {
+            "total_checks": 1066,
+            "today_usage": "810",
+            "month_usage": "1067",
+            "daily_limit": null,
+            "daily_remaining": null
+        },
+        "security_info": {
+            "allowed_domains": null,
+            "allowed_ips": null,
+            "has_hwid_restriction": false,
+            "geolocation_restricted": false
+        },
+        "client_info": {
+            "version": null,
+            "min_required_version": null,
+            "country": "TR",
+            "user_agent": null
+        },
+        "meta": {
+            "check_ip": "88.230.168.89",
+            "check_domain": "localhost",
+            "check_hwid": null,
+            "server_time": "2025-12-18 11:13:26",
+            "timezone": "UTC",
+            "api_version": "3.0",
+            "request_method": "POST",
+            "cache_hit": false
+        }
+    }
+}
