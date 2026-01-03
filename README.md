@@ -1,90 +1,100 @@
-# Dockline - Gelişmiş Web Geliştirme Ortamı
+# 🚢 Dockline - Gelişmiş Web Geliştirme ve Sunucu Yönetim Ekosistemi
 
-Dockline, XAMPP benzeri profesyonel bir web geliştirme ortamıdır. Apache, MySQL, PHP ve diğer araçları içerir.
+![Dockline Logo](icon.png)
 
-## Özellikler
+Dockline, modern web geliştiricileri ve sistem yöneticileri için tasarlanmış, XAMPP benzeri ancak çok daha gelişmiş özelliklere sahip, kapsamlı bir yerel geliştirme ve sunucu yönetim platformudur. Geleneksel stack'lerin (Apache, MySQL, PHP) ötesine geçerek; güvenlik, otomasyon ve bulut entegrasyonu gibi kritik katmanları tek bir çatı altında birleştirir.
 
-- **Apache Web Sunucusu**: Modern web uygulamaları için güçlü HTTP sunucusu
-- **MySQL Veritabanı**: İlişkisel veritabanı yönetim sistemi
-- **PHP**: Sunucu tarafı programlama dili
-- **phpMyAdmin**: Web tabanlı MySQL yönetim arayüzü
-- **Tomcat**: Java web uygulamaları için servlet container
-- **FileZilla FTP**: FTP sunucu desteği
-- **Mercury Mail**: E-posta sunucusu
+---
 
-## Klasör Yapısı
+## 🚀 Temel Özellikler
+
+### 🛠 Tam Entegre Web Stack
+- **Apache Sunucusu**: Optimize edilmiş konfigürasyonlarla yüksek performanslı HTTP sunucusu.
+- **MySQL Veritabanı**: Veri yönetimi için optimize edilmiş ilişkisel veritabanı.
+- **PHP Modülleri**: En güncel kütüphanelerle birlikte gelen PHP çalışma ortamı.
+- **phpMyAdmin**: Web tabanlı veritabanı yönetim arayüzü.
+- **Tomcat & FileZilla**: Java uygulamaları ve FTP sunucu desteği.
+
+### 🛡 Gelişmiş Güvenlik Katmanı
+- **DDoS Koruması & API Rate Limiting**: Sunucunuzu aşırı isteklerden koruyan akıllı hız sınırlama motoru.
+- **Gelişmiş Güvenlik Formları**: Sistem güvenliğini ve erişim izinlerini yönetmek için özel GUI araçları.
+- **SSL Otomatik Yenileme**: Sertifika yönetimini otomatize eden araçlar.
+
+### ⚙️ Akıllı Yönetim & İzleme
+- **Sistem Monitoring**: Sunucu kaynaklarını, CPU ve RAM kullanımını gerçek zamanlı izleme.
+- **Log Analiz Motoru**: Hataları ve güvenlik tehditlerini tespit eden gelişmiş log tarama sistemi.
+- **Cron Görev Yönetimi**: Zamanlanmış görevleri kolayca planlayın ve takip edin.
+- **Gelişmiş Bildirim Motoru**: Kritik sistem olaylarında anlık uyarılar.
+
+### ☁️ Bulut ve Yedekleme
+- **Cloud Backup Entegrasyonu**: Veritabanı ve dosyalarınızı buluta güvenle yedekleyin.
+- **MySQL Yedekleme Sistemi**: Periyodik ve manuel yedekleme seçenekleri.
+
+---
+
+## 📂 Proje Yapısı
 
 ```
 dockline/
-├── apache/          # Apache web sunucusu
-│   ├── bin/         # Çalıştırılabilir dosyalar
-│   ├── conf/        # Yapılandırma dosyaları
-│   ├── logs/        # Log dosyaları
-│   └── modules/      # Apache modülleri
-├── mysql/           # MySQL veritabanı
-│   ├── bin/         # MySQL çalıştırılabilir dosyaları
-│   ├── data/        # Veritabanı dosyaları
-│   └── backup/      # Yedek dosyalar
-├── php/             # PHP
-│   └── ext/         # PHP uzantıları
-├── htdocs/          # Web dosyaları (Document Root)
-│   ├── dockline/    # Ana proje klasörü
-│   └── phpmyadmin/  # phpMyAdmin
-├── tomcat/          # Apache Tomcat
-├── filezilla/       # FileZilla FTP Server
-├── perl/            # Perl interpreter
-├── mercury/         # Mercury Mail Server
-├── temp/            # Geçici dosyalar
-└── logs/            # Genel log dosyaları
+├── DocklineGUI/            # C# ile geliştirilmiş gelişmiş yönetim arayüzü
+├── apache/                 # Apache Web Sunucusu (conf, bin, modules)
+├── mysql/                  # MySQL Veritabanı yönetim merkezi
+├── php/                    # PHP Runtime ve eklentileri
+├── htdocs/                 # Web projelerinizin ana dizini (Document Root)
+├── dockline-dashboard/      # Modern yönetim paneli arayüzü
+├── scripts/                # Otomasyon ve kurulum scriptleri
+└── logs/                   # Merkezi log kayıtları
 ```
 
-## Kurulum
+---
 
-### İlk Kurulum (Binary Dosyalar)
+## 🛠 Kurulum ve Kullanım
 
-**ÖNEMLİ**: Dockline yapısı hazır ancak Apache, MySQL ve PHP binary dosyalarını kurmanız gerekiyor.
+### Ön Gereksinimler
+- Windows işletim sistemi (GUI araçları için .NET Runtime)
+- Binary dosyaların (Apache, MySQL, PHP) yerleşimi için XAMPP varlığı veya manuel indirme.
 
-#### Yöntem 1: XAMPP'ten Kopyalama (Önerilen)
-```batch
-kurulum.bat
-```
-Bu script XAMPP'i otomatik bulur ve gerekli dosyaları kopyalar.
+### Adım Adım Kurulum
 
-#### Yöntem 2: Manuel İndirme
-Detaylı bilgi için `BINARY_KURULUM.md` dosyasına bakın.
+1.  **Repoyu Klonlayın:**
+    ```bash
+    git clone https://github.com/teymensel/dockline.git
+    cd dockline
+    ```
 
-### Servisleri Başlatma
+2.  **Binary Dosyaları Hazırlayın:**
+    Dockline, repo boyutunu optimize etmek için binary dosyaları (.exe, .dll) içermez. Hazır script ile kurulum yapabilirsiniz:
+    ```batch
+    kurulum.bat
+    ```
+    *Bu script, sisteminizde kurulu olan XAMPP'i bulur ve gerekli dosyaları otomatik olarak kopyalar.*
 
-1. Binary dosyaları kurduktan sonra `start.bat` dosyasını çalıştırın
-2. Web tarayıcınızda `http://localhost` adresine gidin
-3. phpMyAdmin için `http://localhost/phpmyadmin` adresine gidin
+3.  **Yönetim Panelini Başlatın:**
+    `DocklineGUI` klasörü altındaki `start-gui.bat` veya ana dizindeki `start.bat` dosyasını çalıştırarak tüm servisleri aktif hale getirin.
 
-### Servisleri Durdurma
+---
 
-`stop.bat` dosyasını çalıştırın.
+## 🖥 Ekran Görüntüleri ve GUI Kullanımı
 
-## Varsayılan Ayarlar
+Dockline, komut satırı ile uğraşmak istemeyen kullanıcılar için gelişmiş arayüzler sunar:
+- **MainForm**: Tüm servislerin durumunu izleyin.
+- **SecurityManager**: Güvenlik duvarı ve IP bazlı kısıtlamaları yönetin.
+- **SystemMonitoring**: Performans grafiklerini canlı izleyin.
 
-- **Apache Port**: 80
-- **MySQL Port**: 3306
-- **phpMyAdmin**: http://localhost/phpmyadmin
-- **Document Root**: htdocs/
+---
 
-## Dokümantasyon
+## 📬 İletişim ve Destek
 
-- **README.md** - Genel bilgiler (bu dosya)
-- **KURULUM.md** - Detaylı kurulum kılavuzu
-- **BINARY_KURULUM.md** - Binary dosyaları kurulum rehberi
-- **CHANGELOG.md** - Değişiklik günlüğü
+Sorularınız, önerileriniz veya hata bildirimleriniz için:
 
-## Sorun Giderme
+📧 **E-posta:** teymensel@gmail.com
+🌐 **GitHub:** [@teymensel](https://github.com/teymensel)
 
-Eğer `start.bat` çalıştırdığınızda "dosya bulunamadı" hatası alıyorsanız:
+---
 
-1. `kurulum.bat` dosyasını çalıştırın (XAMPP varsa)
-2. Veya `BINARY_KURULUM.md` dosyasındaki adımları takip edin
+## 📄 Lisans
 
-## Lisans
+Bu proje açık kaynaklı bir yazılımdır ve topluluk kullanımına sunulmuştur. Detaylar için `LICENSE.txt` dosyasına bakabilirsiniz.
 
-Bu proje açık kaynaklıdır ve özgürce kullanılabilir.
-
+---
+*Created with ❤️ by Dockline Team*
